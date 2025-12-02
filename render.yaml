@@ -1,0 +1,22 @@
+services:
+  # Backend Service
+  - type: web
+    name: courier-tracking-backend
+    env: node
+    buildCommand: cd backend-simple && npm install
+    startCommand: cd backend-simple && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+
+  # Frontend Service
+  - type: web
+    name: courier-tracking-frontend
+    env: static
+    buildCommand: cd tracking && npm install && npm run build
+    staticPublishPath: tracking/dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false
