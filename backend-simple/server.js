@@ -15,7 +15,12 @@ const app = express();
 const PORT = 3000;
 
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: [
+    'http://localhost:5173',
+    'https://courier-tracking-frontend.onrender.com'
+  ]
+}));
 app.use(express.json());
 
 // Health check
